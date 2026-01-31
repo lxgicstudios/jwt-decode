@@ -1,0 +1,39 @@
+{
+  "name": "@lxgicstudios/jwt-decode",
+  "version": "1.0.0",
+  "description": "Decode and inspect JWT tokens from the command line",
+  "main": "dist/index.js",
+  "bin": {
+    "jwt-decode": "./dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "jwt",
+    "decode",
+    "token",
+    "bearer",
+    "auth",
+    "authentication",
+    "cli",
+    "npx",
+    "developer-tools"
+  ],
+  "author": "LXGIC Studios <lxgicstudios@gmail.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lxgicstudios/jwt-decode"
+  },
+  "homepage": "https://github.com/lxgicstudios/jwt-decode#readme",
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "files": ["dist"],
+  "devDependencies": {
+    "typescript": "^5.3.0",
+    "@types/node": "^20.0.0"
+  }
+}

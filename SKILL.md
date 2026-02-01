@@ -1,120 +1,115 @@
 ---
-name: JWT Decoder CLI
-description: Decode and inspect JWT tokens. Header, payload, expiration. Signature verification. Free debugging tool.
-tags: [jwt, decode, auth, token, security, cli, debugging]
+name: JWT Decode - Token Inspector CLI
+description: Decode and inspect JWT tokens from command line. Check expiration, extract claims, debug auth. No more jwt.io tabs. Free CLI tool.
 ---
 
-# JWT Decoder CLI
+# JWT Decode
 
-Decode JWTs in your terminal.
+Decode JWTs from the terminal. See what's inside, check if expired.
 
-**Header. Payload. Expiration. Signature.**
-
-## Quick Start
+## Installation
 
 ```bash
-npm install -g jwt-decode-cli
-```
-
-```bash
-# Decode token
-jwt-decode eyJhbGciOiJIUzI1NiIs...
-
-# From clipboard
-pbpaste | jwt-decode
-
-# Verify signature
-jwt-decode TOKEN --verify --secret mysecret
+npm install -g @lxgicstudios/jwt-decode
 ```
 
 ## Commands
 
-### Decode
+### Decode Token
+
 ```bash
-# Basic decode
-jwt-decode "eyJhbGciOiJIUzI1NiIs..."
+npx @lxgicstudios/jwt-decode eyJhbGciOiJIUzI1NiIs...
 
-# Pretty output
-jwt-decode TOKEN --pretty
-
-# JSON output
-jwt-decode TOKEN -o json
-
-# Specific part only
-jwt-decode TOKEN --header
-jwt-decode TOKEN --payload
+# Works with Bearer prefix
+npx @lxgicstudios/jwt-decode "Bearer eyJhbGci..."
 ```
 
-### Verify
+### From Environment Variable
+
 ```bash
-# Verify with secret
-jwt-decode TOKEN --verify --secret "my-secret"
-
-# Verify with public key
-jwt-decode TOKEN --verify --key public.pem
-
-# Check expiration only
-jwt-decode TOKEN --check-exp
+echo $AUTH_TOKEN | npx @lxgicstudios/jwt-decode
 ```
 
-### Analyze
-```bash
-# Full analysis
-jwt-decode TOKEN --analyze
+### From File
 
-# Time analysis
-jwt-decode TOKEN --time
+```bash
+npx @lxgicstudios/jwt-decode -f token.txt
+```
+
+### Check if Expired
+
+```bash
+npx @lxgicstudios/jwt-decode --check $TOKEN && echo "Valid" || echo "Expired"
+```
+
+### Extract Specific Claim
+
+```bash
+npx @lxgicstudios/jwt-decode -c sub $TOKEN
+npx @lxgicstudios/jwt-decode -c email $TOKEN
 ```
 
 ## Example Output
 
 ```
-🔐 JWT Analysis
+Header
+──────
+  alg: "HS256"
+  typ: "JWT"
 
-HEADER
-{
-  "alg": "HS256",
-  "typ": "JWT"
-}
+Payload
+───────
+  sub: "1234567890"
+  name: "John Doe"
+  email: "john@example.com"
+  iat: 1706547200 (2024-01-29T16:00:00.000Z)
+  exp: 1706633600 (2024-01-30T16:00:00.000Z)
 
-PAYLOAD
-{
-  "sub": "1234567890",
-  "name": "John Doe",
-  "iat": 1516239022,
-  "exp": 1516242622
-}
-
-⏱️ TIME
-  Issued: 2024-01-18 10:30:22 UTC
-  Expires: 2024-01-18 11:30:22 UTC
-  Status: ✓ Valid (expires in 45 minutes)
-
-🔒 SIGNATURE
-  Algorithm: HS256
-  Verified: ✓ (with provided secret)
+Status
+──────
+  Valid - expires in 23 hours
 ```
 
 ## Options
 
+| Option | Description |
+|--------|-------------|
+| `-f, --file` | Read from file |
+| `-c, --claim` | Extract specific claim |
+| `--header` | Show only header |
+| `--payload` | Show only payload |
+| `--json` | JSON output |
+| `--check` | Exit 1 if expired |
+
+## Common Use Cases
+
+**Debug auth token:**
 ```bash
-# Watch clipboard for tokens
-jwt-decode --watch
-
-# Compact output
-jwt-decode TOKEN --compact
-
-# Only show if expired
-jwt-decode TOKEN --expired-only
+npx @lxgicstudios/jwt-decode $AUTH_TOKEN
 ```
 
-## When to Use This
+**Get user ID from token:**
+```bash
+npx @lxgicstudios/jwt-decode -c sub $TOKEN
+```
 
-- Auth debugging
-- Token inspection
-- Expiration checking
-- Security testing
-- API development
+**Use in scripts:**
+```bash
+if npx @lxgicstudios/jwt-decode --check $TOKEN 2>/dev/null; then
+  echo "Token valid"
+else
+  echo "Token expired, refreshing..."
+fi
+```
+
+## Features
+
+- Colored, readable output
+- Automatic Bearer prefix handling
+- Human-readable expiration times
+- Timestamp conversion
+- Script-friendly exit codes
+- JSON output mode
 
 ---
 
